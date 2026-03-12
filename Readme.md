@@ -1,21 +1,21 @@
-===============================================================================
-HOSPITAL MANAGEMENT SYSTEM (HMS2) - Delthota Hospital
-===============================================================================
+
+# HOSPITAL MANAGEMENT SYSTEM (HMS2) - Delthota Hospital
+
 
 A simple web system for Delthota Divisional Hospital to manage patients,
 doctors, appointments and health records.
 
-===============================================================================
+
 WHAT YOU NEED
-===============================================================================
+
 
 - XAMPP (free from apachefriends.org)
 - Web browser (Chrome, Firefox, etc.)
 - This project folder
 
-===============================================================================
-QUICK SETUP (5 Minutes)
-===============================================================================
+
+# QUICK SETUP (5 Minutes)
+
 
 1. Install XAMPP and start Apache & MySQL
 
@@ -32,9 +32,9 @@ QUICK SETUP (5 Minutes)
 5. Login with:
    Admin - Username: admin | Password: Admin@123
 
-===============================================================================
-DEFAULT LOGINS (FOR TESTING)
-===============================================================================
+
+# DEFAULT LOGINS (FOR TESTING)
+
 
 ADMIN:
 Username: admin
@@ -48,9 +48,9 @@ PATIENTS:
 Username: patient1    | Password: Patient@123
 Username: patient2    | Password: Patient@123
 
-===============================================================================
-WHAT EACH USER CAN DO
-===============================================================================
+
+# WHAT EACH USER CAN DO
+
 
 PATIENT
 - Register / Login
@@ -78,28 +78,26 @@ ADMIN
 - Generate reports
 - Backup database
 
-===============================================================================
-FOLDER STRUCTURE (Simple View)
-===============================================================================
+
+# FOLDER STRUCTURE (Simple View)
+
 
 HMS2/
-│
-├── index.php              - Homepage
-├── config.php             - Database settings
-├── functions.php          - Helper functions
-│
-├── /assets                - CSS, JS, images
-├── /includes              - Header, footer, sidebars
-├── /auth                  - Login, register pages
-├── /public                - Public website pages
-├── /patient               - Patient panel
-├── /doctor                - Doctor panel
-├── /admin                 - Admin panel
-└── /sql                   - Database file (hospital_db.sql)
+index.php              - Homepage
+config.php             - Database settings
+functions.php          - Helper functions
+/assets                - CSS, JS, images
+/includes              - Header, footer, sidebars
+/auth                  - Login, register pages
+/public                - Public website pages
+/patient               - Patient panel
+/doctor                - Doctor panel
+/admin                 - Admin panel
+/sql                   - Database file (hospital_db.sql)
 
-===============================================================================
-COMMON PROBLEMS & FIXES
-===============================================================================
+
+# COMMON PROBLEMS & FIXES
+
 
 PROBLEM: "Database connection failed"
 FIX: Open config.php and check:
@@ -120,15 +118,6 @@ FIX: Add these lines to config.php to see errors:
       error_reporting(E_ALL);
       ini_set('display_errors', 1);
 
-===============================================================================
-NEED HELP?
-===============================================================================
 
-Project by: M.G. Udeshika Saman Kumari
-Student ID: 20288897
-University: Cardiff Metropolitan University
-Institute: ICBT Kandy Campus
 
-===============================================================================
-THANK YOU
-===============================================================================
+
