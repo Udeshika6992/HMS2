@@ -428,13 +428,7 @@ if (isset($_SESSION['user_id'])) {
             </li>
             <?php endif; ?>
 
-            <!-- Alert Dismissal -->
-            <li class="nav-item">
-                <a href="dismiss-alert.php" class="nav-link <?php echo isPatientActive('dismiss-alert.php'); ?>">
-                    <i class="fas fa-check-circle"></i>
-                    <span class="nav-text">Dismiss Alerts</span>
-                </a>
-            </li>
+            
 
             <!-- ========== SECTION 6: ACCOUNT ========== -->
             <li class="nav-section">ACCOUNT</li>

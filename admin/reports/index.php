@@ -137,18 +137,7 @@ $new_patients = mysqli_fetch_assoc($new_patients_result);
                     </div>
                 </div>
                 
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100">
-                        <div class="card-body text-center">
-                            <i class="fas fa-building fa-4x text-warning mb-3"></i>
-                            <h5>Department Reports</h5>
-                            <p>Department-wise statistics and performance analysis</p>
-                            <a href="departments.php" class="btn btn-warning">
-                                <i class="fas fa-chart-line"></i> Generate Report
-                            </a>
-                        </div>
-                    </div>
-                </div>
+                
                 
                 <div class="col-md-4 mb-4">
                     <div class="card h-100">

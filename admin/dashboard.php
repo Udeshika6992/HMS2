@@ -22,7 +22,6 @@ $total_prescriptions = countRecords('prescriptions');
 $total_blog_posts = countRecords('blog_posts', "status = 'published'");
 $total_gallery_images = countRecords('gallery');
 $total_contacts = countRecords('contact_messages', "is_read = 0");
-$total_revenue = 0; // Calculate if you have payment system
 
 // Get recent appointments with joins
 $recent_appointments_sql = "SELECT a.*, 
@@ -109,7 +108,7 @@ if ($hour < 12) {
 ?>
 <?php include '../includes/header.php'; ?>
 
-<!-- Custom CSS for Professional Dashboard -->
+<!-- Custom CSS for Professional Dashboard - NO SIDEBAR VERSION -->
 <style>
 :root {
     --primary: #4361ee;
@@ -132,32 +131,245 @@ if ($hour < 12) {
     --gray-800: #1e293b;
     --gray-900: #0f172a;
     
-    --sidebar-width: 280px;
     --header-height: 70px;
     --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
     --card-shadow-hover: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
 }
 
-/* Dashboard Layout */
-.dashboard-wrapper {
-    display: flex;
-    min-height: 100vh;
+body {
     background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* Main Content Area */
+/* Dashboard Wrapper - Full Width (No Sidebar) */
+.dashboard-wrapper {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    padding: 0;
+}
+
+/* Main Content - Full Width */
 .main-content {
-    flex: 1;
-    margin-left: var(--sidebar-width);
     padding: 25px 30px;
-    transition: margin-left 0.3s ease;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* Top Navigation Bar */
+.top-navbar {
+    background: white;
+    border-radius: 0 0 20px 20px;
+    box-shadow: var(--card-shadow);
+    padding: 0 30px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    border-bottom: 3px solid var(--primary);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.nav-brand img {
+    height: 45px;
+    margin-right: 15px;
+}
+
+.nav-brand h4 {
+    margin: 0;
+    color: var(--gray-800);
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.nav-brand small {
+    color: var(--gray-500);
+    font-size: 0.8rem;
+    display: block;
+    font-weight: normal;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link-top {
+    display: flex;
+    align-items: center;
+    padding: 20px 18px;
+    color: var(--gray-600);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    border-bottom: 3px solid transparent;
+}
+
+.nav-link-top i {
+    margin-right: 8px;
+    font-size: 1.1rem;
+    color: var(--primary);
+}
+
+.nav-link-top:hover {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    background: rgba(67, 97, 238, 0.05);
+}
+
+.nav-link-top.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 600;
+}
+
+/* Dropdown Menu */
+.nav-item.dropdown {
+    position: relative;
+}
+
+.dropdown-menu-custom {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    min-width: 220px;
+    padding: 10px 0;
+    display: none;
+    z-index: 1000;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nav-item.dropdown:hover .dropdown-menu-custom {
+    display: block;
+}
+
+.dropdown-item-custom {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: var(--gray-700);
+    text-decoration: none;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+}
+
+.dropdown-item-custom i {
+    width: 25px;
+    color: var(--primary);
+    font-size: 1rem;
+    margin-right: 10px;
+}
+
+.dropdown-item-custom:hover {
+    background: linear-gradient(90deg, #f8fafc, #f1f5f9);
+    color: var(--primary);
+    padding-left: 25px;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background: var(--gray-200);
+    margin: 8px 0;
+}
+
+/* User Info & Logout */
+.user-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-left: 15px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    padding: 8px 18px;
+    background: var(--gray-100);
+    border-radius: 40px;
+    border: 1px solid var(--gray-200);
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.user-details {
+    line-height: 1.3;
+}
+
+.user-name {
+    font-weight: 600;
+    color: var(--gray-800);
+    font-size: 0.9rem;
+}
+
+.user-role {
+    font-size: 0.7rem;
+    color: var(--gray-500);
+}
+
+.btn-logout {
+    background: white;
+    color: var(--danger);
+    border: 1px solid var(--gray-200);
+    padding: 10px 20px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.btn-logout:hover {
+    background: var(--danger);
+    color: white;
+    border-color: var(--danger);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
 }
 
 /* Top Header */
 .top-header {
     background: white;
     border-radius: 20px;
-    padding: 20px 25px;
+    padding: 25px 30px;
     margin-bottom: 25px;
     box-shadow: var(--card-shadow);
     display: flex;
@@ -168,7 +380,7 @@ if ($hour < 12) {
 
 .header-title h1 {
     margin: 0;
-    font-size: 1.8rem;
+    font-size: 2rem;
     font-weight: 700;
     color: var(--gray-800);
     display: flex;
@@ -179,7 +391,7 @@ if ($hour < 12) {
 .header-title h1 i {
     color: var(--primary);
     background: rgba(67, 97, 238, 0.1);
-    padding: 10px;
+    padding: 12px;
     border-radius: 12px;
 }
 
@@ -207,11 +419,16 @@ if ($hour < 12) {
     gap: 8px;
     transition: all 0.3s;
     border: 1px solid var(--gray-200);
+    background: white;
+    text-decoration: none;
+    color: var(--gray-700);
 }
 
 .header-actions .btn:hover {
     transform: translateY(-2px);
     box-shadow: var(--card-shadow-hover);
+    border-color: var(--primary);
+    color: var(--primary);
 }
 
 /* Stats Cards Grid */
@@ -225,7 +442,7 @@ if ($hour < 12) {
 .stat-card {
     background: white;
     border-radius: 20px;
-    padding: 20px;
+    padding: 25px;
     box-shadow: var(--card-shadow);
     transition: all 0.3s;
     position: relative;
@@ -275,19 +492,19 @@ if ($hour < 12) {
 }
 
 .stat-card .stat-icon {
-    width: 45px;
-    height: 45px;
+    width: 50px;
+    height: 50px;
     background: linear-gradient(135deg, var(--primary), var(--secondary));
     border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
-    font-size: 1.3rem;
+    font-size: 1.5rem;
 }
 
 .stat-card .stat-number {
-    font-size: 2.2rem;
+    font-size: 2.5rem;
     font-weight: 700;
     color: var(--gray-800);
     line-height: 1.2;
@@ -296,7 +513,7 @@ if ($hour < 12) {
 
 .stat-card .stat-label {
     color: var(--gray-500);
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     display: flex;
     align-items: center;
     gap: 5px;
@@ -305,7 +522,7 @@ if ($hour < 12) {
 .stat-card .trend-up {
     color: var(--success);
     background: rgba(16, 185, 129, 0.1);
-    padding: 3px 8px;
+    padding: 4px 10px;
     border-radius: 20px;
     font-size: 0.8rem;
 }
@@ -313,9 +530,15 @@ if ($hour < 12) {
 .stat-card .trend-down {
     color: var(--danger);
     background: rgba(239, 68, 68, 0.1);
-    padding: 3px 8px;
+    padding: 4px 10px;
     border-radius: 20px;
     font-size: 0.8rem;
+}
+
+.stat-card small {
+    display: block;
+    margin-top: 10px;
+    color: var(--gray-500);
 }
 
 /* Charts Grid */
@@ -361,7 +584,7 @@ if ($hour < 12) {
 
 .chart-body {
     padding: 20px;
-    height: 280px;
+    height: 300px;
     position: relative;
 }
 
@@ -417,7 +640,7 @@ if ($hour < 12) {
 }
 
 .action-item i {
-    font-size: 1.3rem;
+    font-size: 1.5rem;
     margin-bottom: 8px;
     display: block;
     color: var(--primary);
@@ -467,8 +690,8 @@ if ($hour < 12) {
 }
 
 .recent-header h5 i {
-    width: 30px;
-    height: 30px;
+    width: 35px;
+    height: 35px;
     background: rgba(67, 97, 238, 0.1);
     border-radius: 8px;
     display: flex;
@@ -479,7 +702,7 @@ if ($hour < 12) {
 
 .recent-body {
     padding: 15px;
-    max-height: 350px;
+    max-height: 400px;
     overflow-y: auto;
 }
 
@@ -502,8 +725,8 @@ if ($hour < 12) {
 }
 
 .recent-avatar {
-    width: 40px;
-    height: 40px;
+    width: 45px;
+    height: 45px;
     border-radius: 12px;
     background: linear-gradient(135deg, var(--primary), var(--secondary));
     display: flex;
@@ -511,7 +734,7 @@ if ($hour < 12) {
     justify-content: center;
     color: white;
     font-weight: bold;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
 }
 
 .recent-info {
@@ -521,7 +744,7 @@ if ($hour < 12) {
 .recent-info .title {
     font-weight: 600;
     color: var(--gray-800);
-    margin-bottom: 3px;
+    margin-bottom: 4px;
     font-size: 0.95rem;
 }
 
@@ -534,16 +757,40 @@ if ($hour < 12) {
 }
 
 .recent-badge {
-    padding: 4px 8px;
+    padding: 4px 10px;
     border-radius: 20px;
     font-size: 0.7rem;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .badge-success { background: rgba(16, 185, 129, 0.1); color: var(--success); }
 .badge-warning { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
 .badge-danger { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
 .badge-info { background: rgba(99, 102, 241, 0.1); color: var(--info); }
+
+/* Badge Counter */
+.badge-counter {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--danger);
+    color: white;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: bold;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
 
 /* System Info */
 .system-info {
@@ -552,6 +799,7 @@ if ($hour < 12) {
     padding: 20px;
     box-shadow: var(--card-shadow);
     border: 1px solid var(--gray-200);
+    margin-top: 20px;
 }
 
 .system-info-grid {
@@ -593,30 +841,6 @@ if ($hour < 12) {
     color: white;
 }
 
-/* Badge Counter */
-.badge-counter {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: var(--danger);
-    color: white;
-    border-radius: 50%;
-    width: 22px;
-    height: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.7rem;
-    font-weight: bold;
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-    100% { transform: scale(1); }
-}
-
 /* Responsive Design */
 @media (max-width: 1400px) {
     .stats-grid {
@@ -644,12 +868,24 @@ if ($hour < 12) {
 
 @media (max-width: 992px) {
     .main-content {
-        margin-left: 0;
         padding: 20px;
     }
     
     .stats-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .nav-menu {
+        justify-content: center;
+        margin-top: 10px;
+        width: 100%;
+    }
+    
+    .user-section {
+        width: 100%;
+        justify-content: center;
+        margin-left: 0;
+        margin-top: 10px;
     }
 }
 
@@ -680,6 +916,21 @@ if ($hour < 12) {
         width: 100%;
         flex-direction: column;
     }
+    
+    .header-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .nav-brand {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .nav-link-top {
+        padding: 15px 10px;
+        font-size: 0.85rem;
+    }
 }
 
 /* Custom Scrollbar */
@@ -700,13 +951,176 @@ if ($hour < 12) {
 ::-webkit-scrollbar-thumb:hover {
     background: var(--primary-dark);
 }
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--gray-500);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--gray-200);
+    margin-top: 30px;
+}
 </style>
 </head>
 <body>
 
 <div class="dashboard-wrapper">
-    <!-- Include Sidebar -->
-    <?php include '../includes/sidebar.php'; ?>
+    <!-- Top Navigation Bar (No Sidebar) -->
+    <div class="top-navbar">
+        <div class="nav-brand">
+            <img src="../assets/images/logo.png" alt="Hospital Logo" onerror="this.style.display='none'">
+            <div>
+                <h4>Delthota Divisional Hospital</h4>
+                <small>Admin Panel</small>
+            </div>
+        </div>
+        
+        <div class="nav-menu">
+            <!-- Dashboard -->
+            <div class="nav-item">
+                <a href="dashboard.php" class="nav-link-top active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Dashboard
+                </a>
+            </div>
+            
+            <!-- Users Dropdown -->
+            <div class="nav-item dropdown">
+                <a href="#" class="nav-link-top">
+                    <i class="fas fa-users"></i>
+                    Users <i class="fas fa-chevron-down ms-1" style="font-size: 0.8rem;"></i>
+                </a>
+                <div class="dropdown-menu-custom">
+                    <a href="users/index.php" class="dropdown-item-custom">
+                        <i class="fas fa-list"></i> All Users
+                    </a>
+                    <a href="users/create.php" class="dropdown-item-custom">
+                        <i class="fas fa-plus-circle"></i> Add New User
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Doctors Dropdown -->
+            <div class="nav-item dropdown">
+                <a href="#" class="nav-link-top">
+                    <i class="fas fa-user-md"></i>
+                    Doctors <i class="fas fa-chevron-down ms-1" style="font-size: 0.8rem;"></i>
+                </a>
+                <div class="dropdown-menu-custom">
+                    <a href="doctors/index.php" class="dropdown-item-custom">
+                        <i class="fas fa-list"></i> All Doctors
+                    </a>
+                    <a href="doctors/create.php" class="dropdown-item-custom">
+                        <i class="fas fa-plus-circle"></i> Add New Doctor
+                    </a>
+                    <a href="doctors/assign-department.php" class="dropdown-item-custom">
+                        <i class="fas fa-building"></i> Assign Department
+                    </a>
+                    <a href="doctors/set-schedule.php" class="dropdown-item-custom">
+                        <i class="fas fa-clock"></i> Set Schedule
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Patients Dropdown -->
+            <div class="nav-item dropdown">
+                <a href="#" class="nav-link-top">
+                    <i class="fas fa-wheelchair"></i>
+                    Patients <i class="fas fa-chevron-down ms-1" style="font-size: 0.8rem;"></i>
+                </a>
+                <div class="dropdown-menu-custom">
+                    <a href="patients/index.php" class="dropdown-item-custom">
+                        <i class="fas fa-list"></i> All Patients
+                    </a>
+                    <a href="patients/create.php" class="dropdown-item-custom">
+                        <i class="fas fa-plus-circle"></i> Add New Patient
+                    </a>
+                    <a href="patients/medical-history.php" class="dropdown-item-custom">
+                        <i class="fas fa-notes-medical"></i> Medical History
+                    </a>
+                    <a href="patients/export.php" class="dropdown-item-custom">
+                        <i class="fas fa-download"></i> Export Patients
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Appointments Dropdown -->
+            <div class="nav-item dropdown">
+                <a href="#" class="nav-link-top">
+                    <i class="fas fa-calendar-check"></i>
+                    Appointments <i class="fas fa-chevron-down ms-1" style="font-size: 0.8rem;"></i>
+                </a>
+                <div class="dropdown-menu-custom">
+                    <a href="appointments/index.php" class="dropdown-item-custom">
+                        <i class="fas fa-list"></i> All Appointments
+                    </a>
+                    <a href="appointments/create.php" class="dropdown-item-custom">
+                        <i class="fas fa-plus-circle"></i> New Appointment
+                    </a>
+                    <a href="appointments/filter.php" class="dropdown-item-custom">
+                        <i class="fas fa-filter"></i> Filter Appointments
+                    </a>
+                    <a href="appointments/statistics.php" class="dropdown-item-custom">
+                        <i class="fas fa-chart-bar"></i> Statistics
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Departments Dropdown -->
+            <div class="nav-item dropdown">
+                <a href="#" class="nav-link-top">
+                    <i class="fas fa-building"></i>
+                    Departments <i class="fas fa-chevron-down ms-1" style="font-size: 0.8rem;"></i>
+                </a>
+                <div class="dropdown-menu-custom">
+                    <a href="departments/index.php" class="dropdown-item-custom">
+                        <i class="fas fa-list"></i> All Departments
+                    </a>
+                    <a href="departments/create.php" class="dropdown-item-custom">
+                        <i class="fas fa-plus-circle"></i> Add Department
+                    </a>
+                    <a href="departments/assign-head.php" class="dropdown-item-custom">
+                        <i class="fas fa-user-tie"></i> Assign Head
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Reports -->
+            <div class="nav-item">
+                <a href="reports/index.php" class="nav-link-top">
+                    <i class="fas fa-chart-bar"></i>
+                    Reports
+                </a>
+            </div>
+            
+            <!-- Settings -->
+            <div class="nav-item">
+                <a href="settings/general.php" class="nav-link-top">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+            </div>
+        </div>
+        
+        <!-- User Info & Logout Section -->
+        <div class="user-section">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <?php echo strtoupper(substr($_SESSION['user_name'], 0, 1)); ?>
+                </div>
+                <div class="user-details">
+                    <div class="user-name"><?php echo $_SESSION['user_name']; ?></div>
+                    <div class="user-role">Administrator</div>
+                </div>
+            </div>
+            
+            <a href="../auth/logout.php" class="btn-logout" onclick="return confirm('Are you sure you want to logout?')">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
     
     <!-- Main Content Area -->
     <div class="main-content">
@@ -722,15 +1136,15 @@ if ($hour < 12) {
                 </div>
             </div>
             <div class="header-actions">
-                <a href="reports/index.php" class="btn btn-light">
+                <a href="reports/index.php" class="btn">
                     <i class="fas fa-chart-bar text-primary"></i>
                     Reports
                 </a>
-                <a href="settings/general.php" class="btn btn-light">
+                <a href="settings/general.php" class="btn">
                     <i class="fas fa-cog text-secondary"></i>
                     Settings
                 </a>
-                <button class="btn btn-light" onclick="window.location.reload()">
+                <button class="btn" onclick="window.location.reload()">
                     <i class="fas fa-sync-alt text-success"></i>
                     Refresh
                 </button>
@@ -754,7 +1168,7 @@ if ($hour < 12) {
                     </span>
                     <span>vs last month</span>
                 </div>
-                <small class="text-muted">
+                <small>
                     <?php echo $total_doctors; ?> Doctors • <?php echo $total_patients; ?> Patients
                 </small>
             </a>
@@ -774,7 +1188,7 @@ if ($hour < 12) {
                     </span>
                     <span>completion rate</span>
                 </div>
-                <small class="text-muted">
+                <small>
                     <span class="text-success"><?php echo $total_completed_appointments; ?> completed</span> • 
                     <span class="text-warning"><?php echo $total_pending_appointments; ?> pending</span>
                 </small>
@@ -794,7 +1208,7 @@ if ($hour < 12) {
                         <i class="fas fa-clock"></i> Next in 30min
                     </span>
                 </div>
-                <small class="text-muted">Updated just now</small>
+                <small>Updated just now</small>
             </a>
             
             <!-- Medical Records Card -->
@@ -1116,6 +1530,11 @@ if ($hour < 12) {
                     </strong>
                 </div>
             </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            &copy; <?php echo date('Y'); ?> Delthota Divisional Hospital. All rights reserved.
         </div>
     </div>
 </div>
